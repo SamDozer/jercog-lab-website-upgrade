@@ -246,13 +246,16 @@ details.more[open] summary::after{content:"–"}
 .people.past{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 
 /* Collaborators */
-.collabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.collab{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.band .collab{background:var(--paper)}
-.collab .av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;background:var(--gcamp-soft);display:grid;place-items:center;font:700 1.05rem var(--display);color:var(--gcamp)}
+.collabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 22px}
+.collab{display:block;text-decoration:none}
+/* Source photos are only ~110-270px wide, so cap the size to keep them sharp */
+.collab .av{width:100%;max-width:150px;aspect-ratio:5/8;border-radius:14px;overflow:hidden;background:var(--gcamp-soft);margin-bottom:12px;display:grid;place-items:center;font:700 2rem var(--display);color:var(--gcamp)}
 .collab .av img{width:100%;height:100%;object-fit:cover}
-.collab b{display:block;font-weight:600}
-.collab span{font-size:.88rem;color:var(--muted)}
+.collab b{display:block;font-weight:600;font-size:1.05rem;line-height:1.3}
+a.collab b{text-decoration:underline;text-decoration-color:var(--gcamp);text-underline-offset:3px}
+.collab span{display:block;font-size:.92rem;line-height:1.4;color:var(--muted);margin-top:3px}
+@media (max-width:900px){.collabs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media (max-width:480px){.collabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
 
 /* PI trajectory: a real chronology, so it's a timeline */
 .pi-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px}
